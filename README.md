@@ -4,25 +4,25 @@ Official Windows installers, Portable ZIP, release notes, checksums and issue re
 
 ## Download
 
-The current Windows x64 prerelease is **0.3.0-beta.13**.
+The current Windows x64 prerelease is **0.3.0-beta.14**.
 
-**[Download Lightweight for Windows x64 (9.4 MB)](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.13/Netrix_0.3.0-beta.13_x64-lightweight-setup.exe)** · [Offline Full with WebView2 (305.5 MB)](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.13/Netrix_0.3.0-beta.13_x64-offline-full-setup.exe) · [Portable ZIP (10.0 MB)](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.13/Netrix_0.3.0-beta.13_x64-portable.zip)
+**[Download Lightweight for Windows x64 (9.2 MB)](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.14/Netrix_0.3.0-beta.14_x64-lightweight-setup.exe)** · [Offline Full with WebView2 (306.9 MB)](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.14/Netrix_0.3.0-beta.14_x64-offline-full-setup.exe) · [Portable ZIP (10.1 MB)](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.14/Netrix_0.3.0-beta.14_x64-portable.zip)
 
 Choose **Lightweight** for most PCs. It uses the installed WebView2 runtime or downloads it from Microsoft if needed. Choose **Offline Full** for a disconnected PC. Both installers contain the same application.
 
-Extract **Portable ZIP** to a writable folder on a PC with WebView2 Evergreen installed and open `Netrix.exe`. To move your workspace, close Netrix and copy the entire folder, including `Netrix.portable` and `Data`. Use the same master password on the next PC.
+Extract **Portable ZIP** to a writable local NTFS folder and open `Netrix.exe`. A new workspace needs hard links. Each PC needs WebView2 Evergreen. Close Netrix before moving the entire folder, including `Netrix.portable` and `Data`. Use the original master password on the next PC.
 
-On Windows 10 LTSC, Lightweight upgraded a beta.12 workspace and its Vault opened with the original password. Offline Full installed WebView2 and opened Netrix on a clean VM with no network adapter. Installed and Portable copies ran side by side with separate hosts and Vaults. The Portable workspace moved from P: to R: between two independently installed Windows 10 virtual machines with different user accounts. The saved SSH host, terminal font settings and Vault item were available with the original master password.
+Back up your workspace before upgrading. The beta.14 Portable build reopened a copy of a beta.13 workspace on the same Windows computer. The saved host, font preferences and Vault item survived two restarts. See the release notes for the scope of testing.
 
-The Netrix executables and installers are unsigned. [Release notes](https://github.com/chighladze/netrix-releases/releases/tag/v0.3.0-beta.13).
+The Netrix executables and installers are unsigned. [Release notes](https://github.com/chighladze/netrix-releases/releases/tag/v0.3.0-beta.14).
 
 | Windows x64 download | Bytes | SHA-256 |
 | --- | ---: | --- |
-| Lightweight | 9,350,018 | `3f157c37fb625da6cff03db17519d69c50946575a067682aba4ebfbf66b6a2b6` |
-| Offline Full | 305,518,698 | `7f5650b0bf3ec203a227cc293fcc0502a6052e84b8c632dd71b97b21c26fb56b` |
-| Portable ZIP | 9,956,736 | `0addcc441992d8e4a580a39eb8f8c119021f7d44839a672019b05987fa0a2ff2` |
+| Lightweight | 9,221,989 | `285990cb8b683da8a3ec3c210bc88b00cd2848eeb32c449e0f9f89b04bcb0e08` |
+| Offline Full | 306,924,788 | `094b57ff1278a18b37d46225ca65fd00407261c86d92d5d020cfb7ad6314b717` |
+| Portable ZIP | 10,131,962 | `bca281c020b438be85d598aa4887334aa7c90b198463a9cb3deadfbd388dd5aa` |
 
-[Checksum manifest](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.13/installer-hashes.sha256) · [Release metadata](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.13/release.json) · [All releases](https://github.com/chighladze/netrix-releases/releases)
+[Checksum manifest](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.14/installer-hashes.sha256) · [Release metadata](https://github.com/chighladze/netrix-releases/releases/download/v0.3.0-beta.14/release.json) · [All releases](https://github.com/chighladze/netrix-releases/releases)
 
 Under **Assets**, select a named Netrix EXE or the **Portable ZIP**. GitHub’s **Source code** archives on this release contain the distribution repository. The application source and build guides are available in [netrix-desktop](https://github.com/chighladze/netrix-desktop).
 
@@ -31,10 +31,10 @@ Under **Assets**, select a named Netrix EXE or the **Portable ZIP**. GitHub’s 
 In PowerShell, use the filename of the EXE or ZIP you downloaded.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Netrix_0.3.0-beta.13_x64-lightweight-setup.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Netrix_0.3.0-beta.14_x64-lightweight-setup.exe'
 ```
 
-Compare the result with `installer-hashes.sha256` from the same release. Read its notes for the exact signing and testing status. Unsigned beta builds are explicitly marked as prereleases and may show a Windows unknown-publisher warning. A checksum verifies the downloaded bytes; it is not a publisher signature.
+Compare the result with `installer-hashes.sha256` from the same release. Read its notes for the exact signing and testing status. Unsigned beta builds are explicitly marked as prereleases and may show a Windows unknown-publisher warning. A checksum lets you verify the downloaded bytes. Publisher signatures are verified separately.
 
 ## Installation help
 
